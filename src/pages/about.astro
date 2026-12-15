@@ -1,0 +1,86 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { GITHUB_REPO } from '../consts';
+import { withBase } from '../utils/url';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="About"
+			description="What Ainternals is: a personal job-ready AI wiki with a two-week refresh loop."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<header class="page-head animate-rise">
+				<h1>About Ainternals</h1>
+				<p>
+					A personal static site to catch up on practical AI, get interview-ready, and stay current —
+					built with Astro and hosted on GitHub Pages.
+				</p>
+			</header>
+
+			<section class="prose animate-rise-delay">
+				<h2>Why this exists</h2>
+				<ul>
+					<li>Track what is happening in AI without drowning in feeds</li>
+					<li>Learn mechanisms you can explain on the job or in interviews</li>
+					<li>Refresh every couple of weeks so the spine stays useful</li>
+					<li>Publish openly so others can follow the same path</li>
+				</ul>
+
+				<h2>How to read the notes</h2>
+				<p>
+					This is a wiki of <em>mechanisms</em>: what the objects are, which step does the work, and
+					how pieces call each other. API and library names drift; the explanation matters more than
+					the snapshot you happened to read. Prefer practice over theory dumps — theory appears when
+					it unlocks something you can run or explain.
+				</p>
+
+				<h2>Paths</h2>
+				<ul>
+					<li><strong>A Foundations</strong> — tokens, templates, context, embeddings</li>
+					<li><strong>B Inference</strong> — prefill/decode, KV cache, serving</li>
+					<li><strong>C Agents &amp; tools</strong> — ReAct, MCP, skills, eval</li>
+					<li><strong>D Radar</strong> — misc job signals and new ideas that do not fit the spine yet</li>
+				</ul>
+
+				<h2>Two-week refresh</h2>
+				<p>
+					Say <code>Ainternals refresh — last 2 weeks</code> in Cursor. The agent follows
+					<code>REFRESH.md</code>: scan sources, write a brief, ship a small set of updates (including
+					Radar bandwidth). Mid-work discoveries follow <code>prompts/DISCOVER.md</code> so nothing
+					important is silently dropped.
+				</p>
+
+				<h2>Stack</h2>
+				<ul>
+					<li><strong>Astro</strong> — static HTML, MD/MDX content collections</li>
+					<li><strong>Mermaid</strong> — diagrams in fenced <code>```mermaid</code> blocks</li>
+					<li><strong>GitHub Actions + Pages</strong> — free hosting from this repo</li>
+				</ul>
+
+				<p>
+					<a class="btn" href={GITHUB_REPO} target="_blank" rel="noopener noreferrer">Open the repo</a>
+					<a class="btn btn-ghost" href={withBase('paths')} style="margin-left: 0.5rem">Learning paths</a>
+				</p>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.prose {
+		max-width: 40rem;
+	}
+	.prose h2 {
+		font-family: var(--font-display), Georgia, serif;
+		margin-top: 2rem;
+	}
+</style>

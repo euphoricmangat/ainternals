@@ -1,0 +1,16 @@
+---
+description: Standing rules for the Ainternals AI learning wiki
+globs:
+alwaysApply: true
+---
+
+# Ainternals
+
+This repo is a job-ready AI learning wiki (Astro, base `/ainternals/`).
+
+- Prefer practical mechanisms and labs over theory dumps.
+- Spine: foundations → inference → agents. **Radar** holds misc / hiring / new topics.
+- If you discover something important for jobs or staying current, follow `prompts/DISCOVER.md` — do not silently drop it.
+- Refreshes: follow `REFRESH.md` (about every two weeks; 3–5 updates; Radar bandwidth).
+- Note shape: `prompts/WRITE-NOTE.md`. Update `src/utils/curriculum.ts` and Paths when adding notes.
+- Quote Mermaid node labels that look like paths.

@@ -1,0 +1,198 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import Mermaid from '../components/Mermaid.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { withBase } from '../utils/url';
+import { sortByCurriculum } from '../utils/curriculum';
+
+const posts = sortByCurriculum(await getCollection('blog')).slice(0, 4);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main class="home">
+			<section class="hero">
+				<p class="eyebrow animate-rise">job-ready AI learning wiki</p>
+				<h1 class="brand-hero animate-rise">
+					<span class="mu" aria-hidden="true">α</span>
+					Ainternals
+				</h1>
+				<p class="tagline animate-rise-delay">
+					Catch up on practical AI — foundations, inference, agents, and a radar for what is
+					moving — then refresh every couple of weeks so you stay current.
+				</p>
+				<div class="cta animate-rise-delay-2">
+					<a class="btn" href={withBase('paths')}>Start learning</a>
+					<a class="btn btn-ghost" href={withBase('whats-new')}>What's new</a>
+				</div>
+			</section>
+
+			<section class="diagram animate-rise-delay-2">
+				<h2>The map at a glance</h2>
+				<p>Climb the stack, then use Radar for whatever research says matters next.</p>
+				<script type="text/plain" class="mermaid-source">
+mindmap
+  root((Ainternals))
+    Foundations
+      Tokens
+      Context
+    Inference
+      KV_cache
+      Serving
+    Agents
+      Tools
+      MCP
+    Radar
+      Jobs
+      NewIdeas
+				</script>
+			</section>
+
+			<section class="diagram">
+				<h2>How you use this site</h2>
+				<p>Spine first. Refresh waves keep you current without rewriting everything.</p>
+				<script type="text/plain" class="mermaid-source">
+flowchart LR
+  Learn[Learn spine] --> Practice[Do labs]
+  Practice --> Refresh[Two week refresh]
+  Refresh --> Learn
+  Radar[Radar misc] --> Refresh
+				</script>
+			</section>
+
+			<section class="recent">
+				<div class="section-head">
+					<h2>Start here</h2>
+					<a href={withBase('blog')}>View all</a>
+				</div>
+				<ul>
+					{
+						posts.map((post) => (
+							<li>
+								<a href={withBase(`blog/${post.id}`)}>
+									<div class="meta">
+										<FormattedDate date={post.data.pubDate} />
+										{post.data.difficulty && <span class="tag">{post.data.difficulty}</span>}
+									</div>
+									<h3>{post.data.title}</h3>
+									<p>{post.data.description}</p>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.home .hero {
+		padding: 3.5rem 0 2rem;
+		max-width: 40rem;
+	}
+	.eyebrow {
+		font-family: var(--font-mono), monospace;
+		font-size: 0.8rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--accent-deep);
+		margin: 0 0 0.75rem;
+	}
+	.brand-hero {
+		font-family: var(--font-display), Georgia, serif;
+		font-size: clamp(2.6rem, 6vw, 3.6rem);
+		letter-spacing: -0.04em;
+		line-height: 1.05;
+		margin: 0 0 1rem;
+		display: flex;
+		align-items: baseline;
+		gap: 0.35rem;
+	}
+	.mu {
+		display: inline-grid;
+		place-items: center;
+		width: 1.1em;
+		height: 1.1em;
+		font-size: 0.72em;
+		background: linear-gradient(135deg, var(--accent), var(--accent-2));
+		color: #fff;
+		border-radius: 4px;
+		transform: translateY(0.05em);
+	}
+	.tagline {
+		font-size: 1.15rem;
+		color: var(--ink-muted);
+		line-height: 1.55;
+		margin: 0 0 1.5rem;
+	}
+	.cta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+	.diagram {
+		margin: 2.5rem 0;
+	}
+	.diagram h2 {
+		font-family: var(--font-display), Georgia, serif;
+		margin-bottom: 0.35rem;
+	}
+	.diagram p {
+		color: var(--ink-muted);
+		margin-top: 0;
+	}
+	.recent {
+		margin: 3rem 0 2rem;
+	}
+	.section-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		margin-bottom: 1rem;
+	}
+	.section-head h2 {
+		font-family: var(--font-display), Georgia, serif;
+		margin: 0;
+	}
+	.recent ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.85rem;
+	}
+	.recent li a {
+		display: block;
+		text-decoration: none;
+		color: inherit;
+		padding: 1rem 0;
+		border-top: 1px solid var(--line);
+	}
+	.recent .meta {
+		display: flex;
+		gap: 0.6rem;
+		align-items: center;
+		font-size: 0.85rem;
+		color: var(--ink-muted);
+		margin-bottom: 0.25rem;
+	}
+	.recent h3 {
+		margin: 0 0 0.25rem;
+		font-size: 1.15rem;
+	}
+	.recent p {
+		margin: 0;
+		color: var(--ink-muted);
+	}
+</style>

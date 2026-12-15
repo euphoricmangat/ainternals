@@ -1,0 +1,62 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { withBase } from '../utils/url';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="What's new"
+			description="Refresh log for Ainternals — what landed, what moved, what is still open."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<header class="page-head animate-rise">
+				<h1>What's new</h1>
+				<p>
+					Dated notes from refresh waves. Spine first; Radar catches misc job-relevant finds. See
+					<code>REFRESH.md</code> in the repo for the Cursor playbook.
+				</p>
+			</header>
+
+			<section class="prose animate-rise-delay">
+				<article class="entry">
+					<h2>2026-12-15 — Spine launch</h2>
+					<ul>
+						<li>Site scaffolded (Astro + Mermaid + Paths A–D)</li>
+						<li>Path A foundations, Path B inference, Path C agents notes published</li>
+						<li>Path D Radar seeded with eval harnesses, prompt-vs-finetune, guardrails sketch</li>
+						<li>Agent prompts: <code>AGENTS.md</code>, <code>REFRESH.md</code>, <code>prompts/DISCOVER.md</code></li>
+						<li>TODO: quantum and AI-security deep tracks (Radar stubs later)</li>
+					</ul>
+					<p>
+						<a href={withBase('paths')}>Start on Paths</a>
+						·
+						<a href={withBase('blog')}>Browse all notes</a>
+					</p>
+				</article>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.prose {
+		max-width: 42rem;
+	}
+	.entry {
+		padding: 1.25rem 0;
+		border-top: 1px solid var(--line);
+	}
+	.entry h2 {
+		font-family: var(--font-display), Georgia, serif;
+		font-size: 1.25rem;
+		margin: 0 0 0.75rem;
+	}
+</style>

@@ -1,0 +1,112 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Mermaid from '../components/Mermaid.astro';
+import { withBase } from '../utils/url';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="Learning paths"
+			description="Ainternals paths: foundations, inference, agents, and radar for misc job-ready topics."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<header class="page-head animate-rise">
+				<h1>Learning paths</h1>
+				<p>
+					Climb basics → inference → agents. Use Radar for misc hiring signals and new ideas. Refresh
+					every couple of weeks so the map stays current.
+				</p>
+			</header>
+
+			<section class="overview diagram">
+				<h2>The curriculum map</h2>
+				<script type="text/plain" class="mermaid-source">
+mindmap
+  root((Paths))
+    A Foundations
+    B Inference
+    C Agents
+    D Radar
+				</script>
+			</section>
+
+			<section class="path animate-rise-delay">
+				<h2>Path A — Foundations</h2>
+				<p>What an LLM API is actually doing so you can talk about tokens, cost, and context.</p>
+				<ul>
+					<li><a href={withBase('blog/how-llms-generate-tokens')}>How LLMs generate tokens</a></li>
+					<li><a href={withBase('blog/tokenization-and-chat-templates')}>Tokenization and chat templates</a></li>
+					<li><a href={withBase('blog/context-windows-and-attention-cost')}>Context windows and attention cost</a></li>
+					<li><a href={withBase('blog/embeddings-and-similarity-basics')}>Embeddings and similarity basics</a></li>
+				</ul>
+			</section>
+
+			<section class="path">
+				<h2>Path B — Inference engineering</h2>
+				<p>Prefill vs decode, KV cache, batching, and how modern serving stacks stay fast.</p>
+				<ul>
+					<li><a href={withBase('blog/prefill-vs-decode')}>Prefill vs decode</a></li>
+					<li><a href={withBase('blog/kv-cache-and-pagedattention')}>KV cache and PagedAttention</a></li>
+					<li><a href={withBase('blog/continuous-batching-and-scheduling')}>Continuous batching and scheduling</a></li>
+					<li><a href={withBase('blog/speculative-decoding')}>Speculative decoding</a></li>
+					<li><a href={withBase('blog/quantization-for-serving')}>Quantization for serving</a></li>
+					<li><a href={withBase('blog/serving-stack-vllm-sketch')}>Serving stack: vLLM sketch</a></li>
+				</ul>
+			</section>
+
+			<section class="path">
+				<h2>Path C — Agents &amp; tools</h2>
+				<p>Tool loops, schemas, RAG as a tool, MCP, skills, and how you know an agent works.</p>
+				<ul>
+					<li><a href={withBase('blog/react-and-tool-calling-loop')}>ReAct and the tool-calling loop</a></li>
+					<li><a href={withBase('blog/structured-outputs-and-function-schemas')}>Structured outputs and function schemas</a></li>
+					<li><a href={withBase('blog/rag-as-retrieval-tool')}>RAG as a retrieval tool</a></li>
+					<li><a href={withBase('blog/memory-for-agents')}>Memory for agents</a></li>
+					<li><a href={withBase('blog/mcp-and-tool-servers')}>MCP and tool servers</a></li>
+					<li><a href={withBase('blog/agent-skills-and-workflows')}>Agent skills and workflows</a></li>
+					<li><a href={withBase('blog/context-engineering-for-agents')}>Context engineering for agents</a></li>
+					<li><a href={withBase('blog/multi-agent-patterns-sketch')}>Multi-agent patterns sketch</a></li>
+					<li><a href={withBase('blog/evaluating-agents')}>Evaluating agents</a></li>
+				</ul>
+			</section>
+
+			<section class="path">
+				<h2>Path D — Radar / misc</h2>
+				<p>
+					Job-relevant and “what changed” topics that do not sit cleanly on A–C yet. Refresh waves keep
+					~20–40% budget here. Quantum and AI security deep tracks come later.
+				</p>
+				<ul>
+					<li><a href={withBase('blog/eval-harnesses-for-llm-apps')}>Eval harnesses for LLM apps</a></li>
+					<li><a href={withBase('blog/prompt-vs-finetune-tradeoffs')}>Prompt vs fine-tune tradeoffs</a></li>
+					<li><a href={withBase('blog/guardrails-and-safety-filters-sketch')}>Guardrails and safety filters sketch</a></li>
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.path {
+		margin: 2.25rem 0;
+		padding-top: 0.5rem;
+		border-top: 1px solid var(--line);
+	}
+	.path h2 {
+		font-family: var(--font-display), Georgia, serif;
+	}
+	.path p {
+		color: var(--ink-muted);
+	}
+	.diagram h2 {
+		font-family: var(--font-display), Georgia, serif;
+	}
+</style>
